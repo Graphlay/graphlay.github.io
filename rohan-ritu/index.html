@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="रोहन संग ऋतु · शुभविवाह">
+<meta property="og:description" content="पाण्डेता परिवार का स्नेहिल निमंत्रण · शुक्रवार, 11 दिसम्बर 2026">
+<meta property="og:image" content="https://graphlay.github.io/rohan-ritu/a/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7a1228">
+<title>रोहन संग ऋतु · शुभविवाह</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Kalam:wght@700&family=Hind:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, royal, festive — a family's kankotri, not a brochure
+   IDEA: the printed Rajasthani wedding card that opens like carved palace doors
+   PICTURE: ivory arch with garlands, white elephants and the Ganesh medallion in parallax depth
+   COLOUR and TYPE: ivory paper, maroon ink, marigold-gold foil; Rozha One titles, Kalam names, Hind text, Yatra One dates
+   LAYOUT: one tall phone-first column of card "pages", each a full painted scene or a calm paper panel */
+:root{color-scheme:light;--paper:#fbf5ea;--paper2:#f4e8d3;--ink:#3a1a12;--mar:#7a1228;--mar2:#5a0c1c;--gold:#c8922e;--gold2:#e8c26a;--mari:#e98a12}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper2);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(90,40,10,.18);position:relative}
+h1,h2,h3{font-family:"Rozha One",serif;font-weight:400;color:var(--mar);margin:0;line-height:1.1;text-wrap:balance}
+.date{font-family:"Yatra One",serif;color:var(--mar2)}
+.names{font-family:Kalam,cursive;font-weight:700;color:var(--mar)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto;color:var(--gold)}
+.orn i{display:block;height:2px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+section{position:relative;padding:56px 22px;text-align:center}
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12svh;background-size:cover;background-position:center bottom;overflow:hidden}
+.glass{background:rgba(255,250,240,.72);backdrop-filter:blur(3px);border-radius:18px;padding:18px 16px;box-shadow:0 8px 30px rgba(90,40,10,.12)}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;perspective:1600px;display:grid;place-items:center}
+.door{position:absolute;top:0;bottom:0;width:50%;transition:transform 2.2s cubic-bezier(.6,.05,.2,1);transform-style:preserve-3d;
+ background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#6e1022 0 2px,transparent 2px 46px),linear-gradient(180deg,#8d1a30,#5a0c1c);box-shadow:inset 0 0 0 10px #c8922e,inset 0 0 0 14px #5a0c1c,inset 0 0 0 16px #e8c26a}
+.door::before{content:"";position:absolute;inset:12% 14%;border:3px solid var(--gold2);border-radius:120px 120px 8px 8px;box-shadow:inset 0 0 0 8px rgba(232,194,106,.25)}
+.door::after{content:"";position:absolute;top:50%;width:16px;height:60px;border-radius:8px;background:linear-gradient(#f3d58a,#b07a1c);transform:translateY(-50%)}
+.dl{left:0;transform-origin:left center}.dl::after{right:18px}
+.dr{right:0;transform-origin:right center}.dr::after{left:18px}
+#gate.open .dl{transform:rotateY(-108deg)}#gate.open .dr{transform:rotateY(108deg)}
+#gate.gone{visibility:hidden}
+.seal{position:relative;z-index:2;text-align:center;color:#fbe9c0;transition:opacity .6s,transform .8s}
+#gate.open .seal{opacity:0;transform:scale(1.3)}
+.seal img{width:min(46vw,210px);filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));animation:float 4s ease-in-out infinite}
+.seal h1{color:#fde7b0;font-size:clamp(38px,9vw,52px);text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.seal p{margin:6px 0 18px;font-family:"Yatra One";font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border:0;border-radius:40px;font:600 17px Hind,sans-serif;cursor:pointer;color:#3a1a12;background:linear-gradient(180deg,#f7dc93,#d39b33);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 #fff6d8;text-decoration:none}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.btn.alt{background:var(--mar);color:#fde7b0}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* hero parallax */
+#hero{min-height:100svh;padding:0;overflow:hidden;perspective:900px}
+.layer{position:absolute;left:0;right:0;margin:auto;will-change:transform;pointer-events:none}
+#bgArch{inset:0;background:url(a/arch.webp) center/cover}
+#medal{top:8svh;width:min(48%,240px)}
+#eles{bottom:-2%;width:94%}
+.heroText{position:absolute;left:0;right:0;top:34svh;padding:0 20px}
+.heroText .k{font-family:"Yatra One";color:var(--mar2);font-size:19px}
+.heroText .names{font-size:clamp(64px,19vw,104px);line-height:1}
+.heroText .sang{font-family:"Rozha One";color:var(--gold);font-size:30px;margin:-4px 0}
+.heroText .date{font-size:21px;margin-top:6px}
+.scroll-hint{position:absolute;bottom:14px;left:0;right:0;font-size:14px;color:var(--mar2);animation:float 2s infinite}
+/* invite text */
+#invite{background:url(a/jharokha.webp) center/cover}
+#invite .glass{margin-top:10px}
+#invite p{margin:6px 0}
+#invite .names{font-size:clamp(50px,14vw,72px);line-height:1.15}
+.small{font-size:15px;color:#5b3424}
+/* scratch */
+#scratch{background:linear-gradient(180deg,var(--paper),#f6e5c8)}
+.sc{position:relative;width:min(100%,360px);aspect-ratio:1;margin:22px auto 8px;border-radius:50%;background:radial-gradient(circle,#fffaf0 55%,#f3dfb4);box-shadow:0 10px 30px rgba(120,60,10,.25),inset 0 0 0 8px #fff,inset 0 0 0 11px var(--gold);display:grid;place-items:center;overflow:hidden;touch-action:none}
+.sc .rev{padding:30px}
+.sc .rev h3{font-size:30px}
+.sc .rev .date{font-size:22px;margin:6px 0}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;cursor:grab;transition:opacity 1s}
+.sc.done canvas{opacity:0;pointer-events:none}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:400px;margin:18px auto 0}
+.cd div{background:var(--mar);color:#fde7b0;border-radius:14px;padding:10px 4px;box-shadow:0 6px 14px rgba(90,12,28,.25)}
+.cd b{display:block;font:400 30px/1.1 "Rozha One"}
+.cd span{font-size:13px}
+/* events */
+#events{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{perspective:1000px;aspect-ratio:3/4.4;cursor:pointer}
+.ci{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card.flip .ci{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 24px rgba(90,40,10,.22)}
+.f img{width:100%;height:100%;object-fit:cover;object-position:center 78%}
+.f .t{position:absolute;left:0;right:0;bottom:0;padding:34px 8px 10px;background:linear-gradient(transparent,rgba(58,10,20,.88));color:#fde7b0;font-family:"Rozha One";font-size:19px;line-height:1.15}
+.f .t small{display:block;font:600 13px Hind;color:#fff3d6;margin-top:3px}
+.b{transform:rotateY(180deg);background:linear-gradient(160deg,#fffaf0,#f3dfb4);border:2px solid var(--gold);display:flex;flex-direction:column;justify-content:center;padding:12px;gap:6px}
+.b h3{font-size:20px}.b .date{font-size:16px}.b p{margin:0;font-size:15px}
+.b a{font-size:14px;color:var(--mar);font-weight:600}
+.tap{font-size:13px;color:#7b5440;margin-top:8px}
+/* venues */
+#venues{background:url(a/venue.webp) center/cover;color:#fff}
+#venues h2{color:#fde7b0;text-shadow:0 2px 10px rgba(40,10,30,.6)}
+.vc{background:rgba(60,15,30,.62);backdrop-filter:blur(4px);border:1px solid rgba(232,194,106,.6);border-radius:18px;padding:18px;margin:16px auto 0;max-width:420px}
+.vc h3{color:#fde7b0;font-size:26px}.vc p{margin:4px 0 12px}
+/* rsvp */
+#rsvp{background:linear-gradient(180deg,#f6e5c8,var(--paper))}
+form{max-width:420px;margin:18px auto 0;text-align:left;display:grid;gap:14px}
+label{font-weight:600;color:var(--mar2);font-size:15px}
+input,textarea,select{width:100%;font:16px Hind,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #d9b98a;background:#fffdf8;color:var(--ink);min-height:48px}
+textarea{min-height:84px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.chk label{min-height:48px;border-radius:12px;border:1.5px solid #d9b98a;background:#fffdf8;font:600 16px Hind;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mar);color:#fde7b0;border-color:var(--mar)}
+.chk{display:grid;gap:8px}
+.chk label{display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--mar)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:48px;height:48px;border-radius:50%;border:0;background:var(--mar);color:#fde7b0;font-size:24px;cursor:pointer}
+.step output{font:400 30px "Rozha One";color:var(--mar);min-width:40px;text-align:center}
+.ok{display:none;max-width:420px;margin:18px auto 0;padding:18px;border-radius:16px;background:#fffaf0;border:2px solid var(--gold)}
+.ok.show{display:block}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+/* closing */
+#closing{padding:44px 0 0;background:#fff}
+#closing .txt{padding:0 22px;position:relative;z-index:1}
+#closing img{display:block;width:100%;margin-top:4px}
+footer{background:var(--mar2);color:#fde7b0;text-align:center;padding:18px;font-size:14px}
+footer a{color:#fde7b0}
+/* music + petals */
+#mus{position:fixed;right:max(14px,calc(50vw - 266px));bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold2);background:var(--mar);color:#fde7b0;font-size:22px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#mus.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:45}
+.reveal{opacity:0;transform:translateY(30px) rotateX(18deg);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="gate">
+ <div class="door dl"></div><div class="door dr"></div>
+ <div class="seal">
+  <img src="a/medallion.webp" alt="श्री गणेश">
+  <p>पाण्डेता परिवार का स्नेहिल निमंत्रण</p>
+  <h1>रोहन संग ऋतु</h1>
+  <p>शुक्रवार, 11 दिसम्बर 2026</p>
+  <button class="btn" id="openBtn">✦ निमंत्रण खोलें</button>
+ </div>
+</div>
+<canvas id="petals"></canvas>
+<button id="mus" aria-label="संगीत चालू/बंद" title="संगीत">♫</button>
+<audio id="aud" src="a/music.mp3" loop preload="auto"></audio>
+
+<div class="wrap">
+ <section id="hero">
+  <div class="layer" id="bgArch"></div>
+  <img class="layer" id="medal" src="a/medallion.webp" alt="">
+  <div class="heroText">
+   <div class="k">॥ शुभविवाह ॥</div>
+   <div class="names">रोहन</div>
+   <div class="sang">संग</div>
+   <div class="names">ऋतु</div>
+   <div class="orn"><i></i><b></b><i></i></div>
+   <div class="date">शुक्रवार, 11 दिसम्बर 2026</div>
+  </div>
+  <img class="layer" id="eles" src="a/elephants.webp" alt="सजे हुए हाथी">
+  <div class="scroll-hint">नीचे स्क्रॉल करें ↓</div>
+ </section>
+
+ <section id="invite" class="scene">
+  <div class="glass reveal">
+   <p class="date">॥ परमपिता परमेश्वर की असीम अनुकम्पा से ॥</p>
+   <p>श्रीमती पार्वती देवी एवं स्व. श्री घनश्याम गौतम<br>अपने सुपौत्र</p>
+   <div class="names">चि. रोहन</div>
+   <p class="small">(सुपुत्र : श्रीमती वीणा एवं श्री बालकृष्ण गौतम)<br>निवासी-देवली</p>
+   <h2 style="font-size:34px;margin:6px 0;color:var(--gold)">संग</h2>
+   <div class="names">सौ.कां. ऋतु <span style="font-size:.55em">(साक्षी)</span></div>
+   <p class="small">(सुपुत्री : श्रीमती अरूणा शर्मा एवं श्री महेश कुमार गौतम)<br>निवासी-जयपुर (टहटड़ा वाले)</p>
+   <div class="orn"><i></i><b></b><i></i></div>
+   <p>के शुभ विवाह के मांगलिक अवसर पर आप सपरिवार सादर आमंत्रित हैं।</p>
+  </div>
+ </section>
+
+ <section id="scratch">
+  <h2 class="reveal" style="font-size:38px">शुभ तिथि</h2>
+  <p class="small reveal">सुनहरे घेरे को उंगली से खरोंचें और शुभ मुहूर्त देखें</p>
+  <div class="sc" id="sc">
+   <div class="rev">
+    <h3>मधुर परिणयोत्सव</h3>
+    <div class="date">शुक्रवार<br>11 दिसम्बर 2026</div>
+    <p class="small">“द कोरल”, मानसरोवर, जयपुर</p>
+   </div>
+   <canvas id="scv" aria-label="खरोंचने वाला सुनहरा घेरा"></canvas>
+  </div>
+  <p class="small" id="scMsg">✦ खरोंचते रहें…</p>
+  <div class="cd" aria-live="polite"><div><b id="cdD">0</b><span>दिन</span></div><div><b id="cdH">0</b><span>घंटे</span></div><div><b id="cdM">0</b><span>मिनट</span></div><div><b id="cdS">0</b><span>सेकंड</span></div></div>
+ </section>
+
+ <section id="events">
+  <h2 class="reveal" style="font-size:40px">शगुन क्षणिकाएँ</h2>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <p class="tap">हर कार्ड को छूकर पलटें और समय व स्थान देखें</p>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section id="venues">
+  <h2 style="font-size:40px">कार्यक्रम स्थल</h2>
+  <div class="vc reveal">
+   <h3>रामेश्वरम् पैराडाईज</h3>
+   <p>कोटा रोड, देवली<br><small>लग्न एवं टीका · स्वरुचिभोज — शनिवार, 05 दिसम्बर</small></p>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rameshwaram+Paradise+Kota+Road+Deoli" target="_blank" rel="noopener">📍 नक्शे में देखें</a>
+  </div>
+  <div class="vc reveal">
+   <h3>“द कोरल”</h3>
+   <p>केसर चौराहा, मुहाना मंडी रोड, मानसरोवर, जयपुर<br><small>मधुर परिणयोत्सव — शुक्रवार, 11 दिसम्बर</small></p>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Coral+Kesar+Chouraha+Muhana+Mandi+Road+Mansarovar+Jaipur" target="_blank" rel="noopener">📍 नक्शे में देखें</a>
+  </div>
+  <div class="vc reveal">
+   <h3>स्व निवास</h3>
+   <p>“जगन्नाथ भवन”, विवेकानन्द कॉलोनी, देवली<br><small>गणेश निमंत्रण · तेल · चाक बासन · यज्ञोपवीत · निकासी · बरात प्रस्थान</small></p>
+  </div>
+ </section>
+
+ <section id="rsvp">
+  <h2 class="reveal" style="font-size:40px">आपकी उपस्थिति</h2>
+  <p class="small">कृपया बताएँ कि आप पधार रहे हैं — आपका उत्तर सीधे परिवार को WhatsApp पर पहुँचेगा</p>
+  <form id="rf" novalidate>
+   <div><label for="nm">आपका नाम</label><input id="nm" autocomplete="name" placeholder="जैसे: रमेश शर्मा"></div>
+   <div><label>क्या आप पधारेंगे?</label>
+    <div class="seg" id="att"><button type="button" aria-pressed="true" data-v="हाँ, ज़रूर आएँगे">हाँ, ज़रूर 🙏</button><button type="button" aria-pressed="false" data-v="क्षमा करें, नहीं आ पाएँगे">नहीं आ पाएँगे</button></div></div>
+   <div id="moreBox">
+    <label>कितने सदस्य?</label>
+    <div class="step"><button type="button" id="mn" aria-label="कम करें">−</button><output id="cnt">2</output><button type="button" id="pl" aria-label="बढ़ाएँ">+</button></div>
+    <label style="display:block;margin-top:12px">किन कार्यक्रमों में?</label>
+    <div class="chk">
+     <label><input type="checkbox" value="लग्न-टीका व स्वरुचिभोज (5 दिस., देवली)" checked>लग्न-टीका व स्वरुचिभोज · 5 दिस., देवली</label>
+     <label><input type="checkbox" value="निकासी (10 दिस., स्व निवास)">निकासी · 10 दिस., स्व निवास</label>
+     <label><input type="checkbox" value="बरात — विवाह (11 दिस., जयपुर)">बरात व विवाह · 11 दिस., जयपुर</label>
+    </div>
+   </div>
+   <div><label for="msg">शुभकामना संदेश (वैकल्पिक)</label><textarea id="msg" placeholder="वर-वधू के लिए दो शब्द…"></textarea></div>
+   <div><label for="to">किसे भेजें</label><select id="to"><option value="919571319819">बालकृष्ण गौतम · 9571319819</option><option value="919413166660">अनिल गौतम · 9413166660</option></select></div>
+   <p class="err" id="err"></p>
+   <button class="btn alt" type="submit">उत्तर तैयार करें</button>
+  </form>
+  <div class="ok" id="ok">
+   <h3 style="font-size:26px">धन्यवाद! 🙏</h3>
+   <p class="small" id="okTxt"></p>
+   <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
+   <p class="small" style="margin-top:10px">बटन न खुले तो इसी नंबर पर संदेश भेजें: <b id="okNum"></b></p>
+   <button class="btn alt" type="button" id="again" style="margin-top:6px">दोबारा भरें</button>
+  </div>
+ </section>
+
+ <section id="closing">
+  <div class="txt reveal">
+   <h2 style="font-size:40px">पाण्डेता परिवार</h2>
+   <div class="orn"><i></i><b></b><i></i></div>
+   <p class="date" style="font-size:20px">आपको सादर आमंत्रित करता है।</p>
+   <p class="small">बाल मनुहार : ‘परिन’ के बड़े भैया व ‘अनघा’ के मामा की शादी में जरूर आना है।</p>
+   <p class="small"><b>प्रेषक :</b> बालकृष्ण गौतम, अनिल गौतम<br>“जगन्नाथ भवन”, विवेकानन्द कॉलोनी, देवली<br>मो. 9571319819, 9413166660</p>
+  </div>
+  <img src="a/closing.webp" alt="रोहन और ऋतु" loading="lazy">
+ </section>
+ <footer>Designed by <b>Graphlay</b> · 6378884929</footer>
+</div>
+
+<script>
+{
+const EV=[
+ ['ganesh','गणेश निमंत्रण','गुरुवार, 03 दिसम्बर 2026','प्रातः 8:15 बजे','स्व निवास, देवली'],
+ ['tika','लग्न एवं टीका','शनिवार, 05 दिसम्बर 2026','मध्याह्न 2:00 बजे','रामेश्वरम् पैराडाईज, कोटा रोड, देवली','d'],
+ ['bhoj','स्वरुचिभोज','शनिवार, 05 दिसम्बर 2026','सायं 5:15 बजे से आपके आगमन तक','रामेश्वरम् पैराडाईज, कोटा रोड, देवली','d'],
+ ['tel','बड़ा विनायक तेल','बुधवार, 09 दिसम्बर 2026','प्रातः 9:15 बजे','स्व निवास, देवली'],
+ ['chaak','चाक बासन','गुरुवार, 10 दिसम्बर 2026','प्रातः 8:15 बजे','स्व निवास, देवली'],
+ ['janeu','यज्ञोपवीत संस्कार','गुरुवार, 10 दिसम्बर 2026','मध्याह्न 12:15 बजे','स्व निवास, देवली'],
+ ['nikasi','निकासी','गुरुवार, 10 दिसम्बर 2026','सायं 7:15 बजे','स्व निवास, देवली'],
+ ['bus','बरात प्रस्थान','शुक्रवार, 11 दिसम्बर 2026','प्रातः 10:15 बजे','स्व निवास से बस द्वारा “द कोरल”, मानसरोवर, जयपुर'],
+ ['parinay','मधुर परिणयोत्सव','शुक्रवार, 11 दिसम्बर 2026','शुभ मुहूर्त में','“द कोरल”, केसर चौराहा, मुहाना मंडी रोड, मानसरोवर, जयपुर','j']
+];
+const MAP={d:'https://www.google.com/maps/search/?api=1&query=Rameshwaram+Paradise+Kota+Road+Deoli',j:'https://www.google.com/maps/search/?api=1&query=The+Coral+Kesar+Chouraha+Muhana+Mandi+Road+Mansarovar+Jaipur'};
+const grid=document.getElementById('grid');
+grid.innerHTML=EV.map(e=>`<div class="card reveal" tabindex="0" role="button" aria-label="${e[1]} — विवरण देखें"><div class="ci">
+ <div class="f"><img src="a/${e[0]}.webp" alt="${e[1]}" loading="lazy"><div class="t">${e[1]}<small>${e[2].split(',')[1]||''}</small></div></div>
+ <div class="b"><h3>${e[1]}</h3><div class="orn" style="margin:2px auto"><i style="width:36px"></i><b style="width:8px;height:8px"></b><i style="width:36px"></i></div>
+ <div class="date">${e[2]}</div><p><b>${e[3]}</b></p><p>${e[4]}</p>${e[5]?`<a href="${MAP[e[5]]}" target="_blank" rel="noopener">📍 नक्शा</a>`:''}</div></div></div>`).join('');
+for(const c of grid.querySelectorAll('.card')){
+ const tg=()=>{c.firstElementChild.style.transform='';c.classList.toggle('flip')};
+ c.addEventListener('click',ev=>{if(ev.target.closest('a'))return;tg()});
+ c.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tg()}});
+ c.addEventListener('pointermove',ev=>{if(c.classList.contains('flip')||ev.pointerType!=='mouse')return;const r=c.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.firstElementChild.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`});
+ c.addEventListener('pointerleave',()=>{c.firstElementChild.style.transform=''});
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// music
+const aud=document.getElementById('aud'),mus=document.getElementById('mus');
+const play=()=>{try{const p=aud.play();if(p)p.then(()=>mus.classList.add('on')).catch(()=>{})}catch(e){}};
+mus.addEventListener('click',()=>{if(aud.paused)play();else{aud.pause();mus.classList.remove('on')}});
+// gate
+const gate=document.getElementById('gate');
+document.getElementById('openBtn').addEventListener('click',()=>{gate.classList.add('open');play();burst(70);setTimeout(()=>gate.classList.add('gone'),2300)});
+// parallax
+const bg=document.getElementById('bgArch'),md=document.getElementById('medal'),el=document.getElementById('eles');
+let px=0,py=0;
+const par=()=>{const s=Math.min(scrollY,innerHeight);bg.style.transform=`translate3d(${px*-8}px,${s*.35}px,0) scale(1.08)`;md.style.transform=`translate3d(${px*14}px,${s*.15+py*10}px,0) rotateY(${px*20}deg)`;el.style.transform=`translate3d(${px*22}px,${s*-.12}px,0)`};
+if(!reduce){addEventListener('scroll',par,{passive:true});document.getElementById('hero').addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;par()})}
+par();
+// scratch
+const sc=document.getElementById('sc'),cv=document.getElementById('scv'),cx=cv.getContext('2d');let drawn=false,checking=0;
+const paint=()=>{if(drawn)return;const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.globalCompositeOperation='source-over';const g=cx.createLinearGradient(0,0,r.width,r.height);g.addColorStop(0,'#b8862b');g.addColorStop(.35,'#f6dd96');g.addColorStop(.6,'#c8922e');g.addColorStop(1,'#f3d27a');cx.fillStyle=g;cx.fillRect(0,0,r.width,r.height);cx.fillStyle='rgba(122,18,40,.85)';cx.textAlign='center';cx.font='28px "Rozha One", serif';cx.fillText('यहाँ खरोंचें',r.width/2,r.height/2);cx.font='18px Hind, sans-serif';cx.fillText('✦ ✦ ✦',r.width/2,r.height/2+32);for(let i=0;i<120;i++){cx.fillStyle=`rgba(255,250,220,${Math.random()*.5})`;cx.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}cx.globalCompositeOperation='destination-out'};
+document.fonts&&document.fonts.ready.then(paint);paint();
+let lp=null;const scratch=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cx.lineWidth=46;cx.lineCap='round';cx.beginPath();if(lp){cx.moveTo(lp[0],lp[1]);cx.lineTo(x,y);cx.stroke()}else{cx.arc(x,y,23,0,Math.PI*2);cx.fill()}lp=[x,y];drawn=true;if(++checking%12===0)check()};
+let down=false;
+cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scratch(e)});
+cv.addEventListener('pointermove',e=>{if(down)scratch(e)});
+cv.addEventListener('pointerup',()=>{down=false;lp=null;check()});cv.addEventListener('pointercancel',()=>{down=false;lp=null});
+const check=()=>{if(sc.classList.contains('done')||!drawn)return;const d=cx.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(d[i]<40)c++}if(c/n>.42){sc.classList.add('done');document.getElementById('scMsg').textContent='✦ शुभ विवाह की हार्दिक मंगलकामनाएँ ✦';burst(90)}};
+// countdown
+const T=new Date('2026-12-11T10:15:00+05:30').getTime();
+const pad=v=>String(v);
+const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;document.getElementById('cdD').textContent=pad(d);document.getElementById('cdH').textContent=pad(Math.floor(s/3600));document.getElementById('cdM').textContent=pad(Math.floor(s%3600/60));document.getElementById('cdS').textContent=pad(s%60)};
+tick();setInterval(tick,1000);
+// petals (canvas, 3D flutter)
+const pc=document.getElementById('petals'),pg=pc.getContext('2d');let P=[];
+const size=()=>{pc.width=innerWidth;pc.height=innerHeight};size();addEventListener('resize',size);
+const COL=['#e98a12','#f2b134','#d9344f','#f07a8c','#fbe3a0'];
+function burst(n){if(reduce)return;for(let i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,r:5+Math.random()*6,vy:1+Math.random()*1.6,vx:-.6+Math.random()*1.2,a:Math.random()*6.28,s:.02+Math.random()*.05,c:COL[i%5]})}
+setInterval(()=>{if(!reduce&&P.length<40&&!gate.classList.contains('gone')===false)burst(3)},1400);
+const loop=()=>{pg.clearRect(0,0,pc.width,pc.height);P=P.filter(p=>p.y<innerHeight+30);for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.6;p.a+=p.s;pg.save();pg.translate(p.x,p.y);pg.rotate(p.a);pg.scale(Math.cos(p.a*1.3),1);pg.fillStyle=p.c;pg.beginPath();pg.ellipse(0,0,p.r,p.r*.6,0,0,Math.PI*2);pg.fill();pg.restore()}requestAnimationFrame(loop)};
+if(!reduce)loop();
+// rsvp
+let att='हाँ, ज़रूर आएँगे',cnt=2;
+const segB=[...document.querySelectorAll('#att button')],more=document.getElementById('moreBox'),co=document.getElementById('cnt');
+segB.forEach(b=>b.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-pressed',x===b));att=b.dataset.v;more.style.display=b===segB[0]?'':'none'}));
+document.getElementById('mn').addEventListener('click',()=>{cnt=Math.max(1,cnt-1);co.textContent=cnt});
+document.getElementById('pl').addEventListener('click',()=>{cnt=Math.min(25,cnt+1);co.textContent=cnt});
+const rf=document.getElementById('rf'),ok=document.getElementById('ok');
+try{const sv=localStorage.getItem('rr-name');if(sv)document.getElementById('nm').value=sv}catch(e){}
+rf.addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();const er=document.getElementById('err');
+ if(!nm){er.textContent='कृपया अपना नाम लिखें';document.getElementById('nm').focus();return}er.textContent='';
+ try{localStorage.setItem('rr-name',nm)}catch(e){}
+ const yes=att.startsWith('हाँ');const evs=[...document.querySelectorAll('.chk input:checked')].map(i=>i.value);const msg=document.getElementById('msg').value.trim();
+ let t=`🙏 रोहन संग ऋतु — शुभविवाह\n\nनाम: ${nm}\nउत्तर: ${att}`;
+ if(yes){t+=`\nसदस्य: ${cnt}`;if(evs.length)t+=`\nकार्यक्रम: ${evs.join(', ')}`}
+ if(msg)t+=`\nसंदेश: ${msg}`;
+ const num=document.getElementById('to').value;
+ document.getElementById('waBtn').href=`https://wa.me/${num}?text=${encodeURIComponent(t)}`;
+ document.getElementById('okNum').textContent='+'+num.slice(0,2)+' '+num.slice(2);
+ document.getElementById('okTxt').textContent=yes?`${nm} जी, आपके आने से हमारी खुशियाँ दोगुनी होंगी। नीचे का बटन दबाकर उत्तर भेज दें।`:`${nm} जी, आपकी शुभकामनाएँ हमारे साथ हैं। नीचे का बटन दबाकर संदेश भेज दें।`;
+ rf.style.display='none';ok.classList.add('show');if(yes)burst(50)});
+document.getElementById('again').addEventListener('click',()=>{ok.classList.remove('show');rf.style.display=''});
+}
+</script>
+</body>
+</html>
