@@ -221,37 +221,6 @@ footer a{color:#fde7b0}
   </div>
  </section>
 
- <section id="rsvp">
-  <h2 class="reveal" style="font-size:40px">आपकी उपस्थिति</h2>
-  <p class="small">कृपया बताएँ कि आप पधार रहे हैं — आपका उत्तर सीधे परिवार को WhatsApp पर पहुँचेगा</p>
-  <form id="rf" novalidate>
-   <div><label for="nm">आपका नाम</label><input id="nm" autocomplete="name" placeholder="जैसे: रमेश शर्मा"></div>
-   <div><label>क्या आप पधारेंगे?</label>
-    <div class="seg" id="att"><button type="button" aria-pressed="true" data-v="हाँ, ज़रूर आएँगे">हाँ, ज़रूर 🙏</button><button type="button" aria-pressed="false" data-v="क्षमा करें, नहीं आ पाएँगे">नहीं आ पाएँगे</button></div></div>
-   <div id="moreBox">
-    <label>कितने सदस्य?</label>
-    <div class="step"><button type="button" id="mn" aria-label="कम करें">−</button><output id="cnt">2</output><button type="button" id="pl" aria-label="बढ़ाएँ">+</button></div>
-    <label style="display:block;margin-top:12px">किन कार्यक्रमों में?</label>
-    <div class="chk">
-     <label><input type="checkbox" value="लग्न-टीका व स्वरुचिभोज (5 दिस., देवली)" checked>लग्न-टीका व स्वरुचिभोज · 5 दिस., देवली</label>
-     <label><input type="checkbox" value="निकासी (10 दिस., स्व निवास)">निकासी · 10 दिस., स्व निवास</label>
-     <label><input type="checkbox" value="बरात — विवाह (11 दिस., जयपुर)">बरात व विवाह · 11 दिस., जयपुर</label>
-    </div>
-   </div>
-   <div><label for="msg">शुभकामना संदेश (वैकल्पिक)</label><textarea id="msg" placeholder="वर-वधू के लिए दो शब्द…"></textarea></div>
-   <div><label for="to">किसे भेजें</label><select id="to"><option value="919571319819">बालकृष्ण गौतम · 9571319819</option><option value="919413166660">अनिल गौतम · 9413166660</option></select></div>
-   <p class="err" id="err"></p>
-   <button class="btn alt" type="submit">उत्तर तैयार करें</button>
-  </form>
-  <div class="ok" id="ok">
-   <h3 style="font-size:26px">धन्यवाद! 🙏</h3>
-   <p class="small" id="okTxt"></p>
-   <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
-   <p class="small" style="margin-top:10px">बटन न खुले तो इसी नंबर पर संदेश भेजें: <b id="okNum"></b></p>
-   <button class="btn alt" type="button" id="again" style="margin-top:6px">दोबारा भरें</button>
-  </div>
- </section>
-
  <section id="closing">
   <div class="txt reveal">
    <h2 style="font-size:40px">पाण्डेता परिवार</h2>
@@ -331,27 +300,6 @@ function burst(n){if(reduce)return;for(let i=0;i<n;i++)P.push({x:Math.random()*i
 setInterval(()=>{if(!reduce&&P.length<40&&!gate.classList.contains('gone')===false)burst(3)},1400);
 const loop=()=>{pg.clearRect(0,0,pc.width,pc.height);P=P.filter(p=>p.y<innerHeight+30);for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.6;p.a+=p.s;pg.save();pg.translate(p.x,p.y);pg.rotate(p.a);pg.scale(Math.cos(p.a*1.3),1);pg.fillStyle=p.c;pg.beginPath();pg.ellipse(0,0,p.r,p.r*.6,0,0,Math.PI*2);pg.fill();pg.restore()}requestAnimationFrame(loop)};
 if(!reduce)loop();
-// rsvp
-let att='हाँ, ज़रूर आएँगे',cnt=2;
-const segB=[...document.querySelectorAll('#att button')],more=document.getElementById('moreBox'),co=document.getElementById('cnt');
-segB.forEach(b=>b.addEventListener('click',()=>{segB.forEach(x=>x.setAttribute('aria-pressed',x===b));att=b.dataset.v;more.style.display=b===segB[0]?'':'none'}));
-document.getElementById('mn').addEventListener('click',()=>{cnt=Math.max(1,cnt-1);co.textContent=cnt});
-document.getElementById('pl').addEventListener('click',()=>{cnt=Math.min(25,cnt+1);co.textContent=cnt});
-const rf=document.getElementById('rf'),ok=document.getElementById('ok');
-try{const sv=localStorage.getItem('rr-name');if(sv)document.getElementById('nm').value=sv}catch(e){}
-rf.addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim();const er=document.getElementById('err');
- if(!nm){er.textContent='कृपया अपना नाम लिखें';document.getElementById('nm').focus();return}er.textContent='';
- try{localStorage.setItem('rr-name',nm)}catch(e){}
- const yes=att.startsWith('हाँ');const evs=[...document.querySelectorAll('.chk input:checked')].map(i=>i.value);const msg=document.getElementById('msg').value.trim();
- let t=`🙏 रोहन संग ऋतु — शुभविवाह\n\nनाम: ${nm}\nउत्तर: ${att}`;
- if(yes){t+=`\nसदस्य: ${cnt}`;if(evs.length)t+=`\nकार्यक्रम: ${evs.join(', ')}`}
- if(msg)t+=`\nसंदेश: ${msg}`;
- const num=document.getElementById('to').value;
- document.getElementById('waBtn').href=`https://wa.me/${num}?text=${encodeURIComponent(t)}`;
- document.getElementById('okNum').textContent='+'+num.slice(0,2)+' '+num.slice(2);
- document.getElementById('okTxt').textContent=yes?`${nm} जी, आपके आने से हमारी खुशियाँ दोगुनी होंगी। नीचे का बटन दबाकर उत्तर भेज दें।`:`${nm} जी, आपकी शुभकामनाएँ हमारे साथ हैं। नीचे का बटन दबाकर संदेश भेज दें।`;
- rf.style.display='none';ok.classList.add('show');if(yes)burst(50)});
-document.getElementById('again').addEventListener('click',()=>{ok.classList.remove('show');rf.style.display=''});
 }
 </script>
 </body>
