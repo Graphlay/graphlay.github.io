@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,7 +35,8 @@ section{position:relative;padding:56px 22px;text-align:center}
 .scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12svh;background-size:cover;background-position:center bottom;overflow:hidden}
 .glass{background:rgba(255,250,240,.72);backdrop-filter:blur(3px);border-radius:18px;padding:18px 16px;box-shadow:0 8px 30px rgba(90,40,10,.12)}
 /* gate */
-#gate{position:fixed;inset:0;z-index:50;perspective:1600px;display:grid;place-items:center}
+html.locked,html.locked body{overflow:hidden;height:100%;overscroll-behavior:none}
+#gate{position:fixed;top:0;left:0;right:0;height:100lvh;min-height:100vh;z-index:50;perspective:1600px;display:grid;place-items:center}
 .door{position:absolute;top:0;bottom:0;width:50%;transition:transform 2.2s cubic-bezier(.6,.05,.2,1);transform-style:preserve-3d;
  background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#6e1022 0 2px,transparent 2px 46px),linear-gradient(180deg,#8d1a30,#5a0c1c);box-shadow:inset 0 0 0 10px #c8922e,inset 0 0 0 14px #5a0c1c,inset 0 0 0 16px #e8c26a}
 .door::before{content:"";position:absolute;inset:12% 14%;border:3px solid var(--gold2);border-radius:120px 120px 8px 8px;box-shadow:inset 0 0 0 8px rgba(232,194,106,.25)}
@@ -59,12 +60,13 @@ section{position:relative;padding:56px 22px;text-align:center}
 #bgArch{inset:0;background:url(a/arch.webp) center/cover}
 #medal{top:8svh;width:min(48%,240px)}
 #eles{bottom:-2%;width:94%}
-.heroText{position:absolute;left:0;right:0;top:34svh;padding:0 20px}
-.heroText .k{font-family:"Yatra One";color:var(--mar2);font-size:19px}
-.heroText .names{font-size:clamp(64px,19vw,104px);line-height:1}
-.heroText .sang{font-family:"Rozha One";color:var(--gold);font-size:30px;margin:-4px 0}
-.heroText .date{font-size:21px;margin-top:6px}
-.scroll-hint{position:absolute;bottom:14px;left:0;right:0;font-size:14px;color:var(--mar2);animation:float 2s infinite}
+.heroText{position:absolute;left:0;right:0;top:31svh;padding:0 20px}
+.heroText .k{font-family:"Yatra One";color:var(--mar2);font-size:19px;margin-bottom:22px}
+.heroText .names{font-size:clamp(64px,19vw,104px);line-height:1.05}
+.heroText .sang{font-family:"Rozha One";color:var(--gold);font-size:30px;margin:-14px 0 -10px}
+.heroDate{position:absolute;left:0;right:0;bottom:calc(9svh + 22px);z-index:3;text-align:center;font-family:"Yatra One";color:var(--mar2);font-size:17px;line-height:1.3}
+.heroDate span{display:inline-block;background:rgba(255,250,240,.82);border:1.5px solid var(--gold);border-radius:14px;padding:6px 12px;box-shadow:0 4px 12px rgba(90,40,10,.18)}
+.scroll-hint{position:absolute;z-index:3;bottom:14px;left:0;right:0;font-size:14px;color:var(--mar2);animation:float 2s infinite}
 /* invite text */
 #invite{background:url(a/jharokha.webp) center/cover}
 #invite .glass{margin-top:10px}
@@ -96,6 +98,7 @@ section{position:relative;padding:56px 22px;text-align:center}
 .b{transform:rotateY(180deg);background:linear-gradient(160deg,#fffaf0,#f3dfb4);border:2px solid var(--gold);display:flex;flex-direction:column;justify-content:center;padding:12px;gap:6px}
 .b h3{font-size:20px}.b .date{font-size:16px}.b p{margin:0;font-size:15px}
 .b a{font-size:14px;color:var(--mar);font-weight:600}
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 .tap{font-size:13px;color:#7b5440;margin-top:8px}
 /* venues */
 #venues{background:url(a/venue.webp) center/cover;color:#fff}
@@ -161,9 +164,9 @@ footer a{color:#fde7b0}
    <div class="sang">संग</div>
    <div class="names">ऋतु</div>
    <div class="orn"><i></i><b></b><i></i></div>
-   <div class="date">शुक्रवार, 11 दिसम्बर 2026</div>
   </div>
   <img class="layer" id="eles" src="a/elephants.webp" alt="सजे हुए हाथी">
+  <div class="heroDate"><span>शुक्रवार<br>11 दिसम्बर 2026</span></div>
   <div class="scroll-hint">नीचे स्क्रॉल करें ↓</div>
  </section>
 
@@ -270,7 +273,9 @@ const play=()=>{try{const p=aud.play();if(p)p.then(()=>mus.classList.add('on')).
 mus.addEventListener('click',()=>{if(aud.paused)play();else{aud.pause();mus.classList.remove('on')}});
 // gate
 const gate=document.getElementById('gate');
-document.getElementById('openBtn').addEventListener('click',()=>{gate.classList.add('open');play();burst(70);setTimeout(()=>gate.classList.add('gone'),2300)});
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+addEventListener('load',()=>{if(!gate.classList.contains('open'))scrollTo(0,0)});
+document.getElementById('openBtn').addEventListener('click',()=>{scrollTo(0,0);document.documentElement.classList.remove('locked');gate.classList.add('open');play();burst(70);setTimeout(()=>gate.classList.add('gone'),2300)});
 // parallax
 const bg=document.getElementById('bgArch'),md=document.getElementById('medal'),el=document.getElementById('eles');
 let px=0,py=0;
