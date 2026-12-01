@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /rohan-ritu/
+Disallow: /_build/
+
+Sitemap: https://graphlay.github.io/sitemap.xml
