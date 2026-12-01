@@ -224,7 +224,7 @@ def card(title, text, meta=None, tags=None, href=None):
     m = f'<p class="card-meta">{esc(meta)}</p>' if meta else ""
     t = ('<ul class="tags">' + "".join(f"<li>{esc(x)}</li>" for x in tags) + "</ul>") if tags else ""
     if href:
-        return f'<a class="card reveal" href="{href}">{m}<h3>{esc(title)}</h3><p>{esc(text)}</p><span class="go">Read more →</span></a>'
+        return f'<a class="card reveal" href="{href}">{m}<h3>{esc(title)}</h3><p>{esc(text)}</p><span class="go">{esc(title)} →</span></a>'
     return f'<article class="card reveal">{m}<h3>{esc(title)}</h3><p>{esc(text)}</p>{t}</article>'
 
 
