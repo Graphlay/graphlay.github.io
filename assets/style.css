@@ -800,3 +800,31 @@ a.card:hover .go { color: var(--verm); }
 .svc-link { text-decoration: none; }
 .svc-link:hover { color: var(--verm); }
 .sec-tint + .contact, .areas + .founder { border-top: 0; }
+/* About page */
+.page-hero.no-orb::after { display: none; }
+.about-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.about-photo, .about-side, .about-gallery figure { margin: 0; border: 2px solid var(--ink); border-radius: var(--r); overflow: hidden; box-shadow: 0 8px 0 var(--ink); background: var(--card); }
+.about-photo img, .about-side img, .about-gallery img { width: 100%; height: auto; }
+.about-photo { transform: rotate(1.5deg); }
+.about-side { margin-top: clamp(0px, 6vw, 90px); }
+.about-facts { margin-top: clamp(28px, 4vw, 44px); grid-template-columns: repeat(3, 1fr); }
+.about-gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(14px, 2vw, 24px); align-items: start; }
+.ig-cards { display: grid; gap: 14px; }
+.ig-card {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-decoration: none;
+  padding: 18px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--card); box-shadow: 0 6px 0 var(--ink);
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.ig-card:hover { transform: translateY(3px); box-shadow: 0 3px 0 var(--verm); }
+.ig-card strong { display: block; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; }
+.ig-card small { color: var(--ink-2); font-size: .88rem; }
+.ig-ic { width: 44px; height: 44px; padding: 8px; border-radius: 14px; color: #fff; background: linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7); }
+@media (max-width: 860px) {
+  .about-hero { grid-template-columns: 1fr; }
+  .about-photo { max-width: 460px; }
+  .about-gallery { grid-template-columns: 1fr 1fr; }
+  .ig-cards { grid-column: 1 / -1; }
+  .about-facts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .about-facts { grid-template-columns: 1fr; } }
+.about-facts { column-gap: 28px; } .about-facts div { grid-template-columns: 1fr; gap: 4px; }

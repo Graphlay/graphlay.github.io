@@ -89,7 +89,7 @@ def nav(active):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     links = [("/work/", "Work", "work"), ("/services/", "Services", "services"), ("/areas/", "Areas", "areas"),
-             ("/#founder", "Founder", "founder"), ("#contact", "Contact", "contact")]
+             ("/about/", "About", "founder"), ("#contact", "Contact", "contact")]
     desk = "\n      ".join(a(*l) for l in links)
     mob = "\n    ".join(f'<a href="{h}">{t}</a>' for h, t, _ in [("/", "Home", "")] + links)
     return f"""<body>
@@ -137,7 +137,7 @@ def footer():
 </ul></div>
     <div><h2>Studio</h2><ul>
 <li><a href="/work/">Work</a></li>
-<li><a href="/#founder">Founder</a></li>
+<li><a href="/about/">About Govind</a></li>
 <li><a href="{IG}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
 <li><a href="{esc(wa())}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
 </ul></div>
@@ -511,8 +511,114 @@ def build_home():
         fh.write(s)
 
 
+IG_SVG = '<svg class="ig-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>'
+
+
+def pic(name, w, h, alt, cls="", eager=False):
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<picture class="{cls}"><source srcset="/assets/{name}.webp" type="image/webp">'
+            f'<img src="/assets/{name}.jpg" width="{w}" height="{h}" alt="{esc(alt)}" {load} decoding="async"></picture>')
+
+
+def build_about():
+    path = "/about/"
+    crumbs = [("Home", "/"), ("About", path)]
+    title = "Govind Singh Bairwa — Founder of Graphlay, Designer & Video Editor in Deoli"
+    desc = ("Meet Govind Singh Bairwa, founder of Graphlay in Deoli, Rajasthan — social media marketer, graphic designer, "
+            "video editor and UI/UX designer with 3 years of experience, 200+ projects and 100+ clients.")
+    faqs = [
+        ("Who is the founder of Graphlay?", "Graphlay was founded in June 2024 in Deoli, Rajasthan by Govind Singh Bairwa (Govind Singh), a social media marketer, graphic designer, video editor and UI/UX designer."),
+        ("Does Govind take freelance or remote work?", "Yes. Govind is open to freelance projects, collaborations and remote creative roles. Message on WhatsApp at +91 63788 84929 or email graphlay@gmail.com."),
+        ("Which languages does Govind work in?", "Hindi, English and Hinglish — for scripts, captions, voice-overs and copy."),
+    ]
+    person = {"@type": "Person", "@id": SITE + "/#govind", "name": "Govind Singh Bairwa", "alternateName": "Govind Singh",
+              "jobTitle": "Founder & Creative Lead", "worksFor": {"@id": SITE + "/#org"},
+              "image": SITE + "/assets/govind-poster.jpg", "url": SITE + path,
+              "address": {"@type": "PostalAddress", "addressLocality": "Deoli", "addressRegion": "Rajasthan", "addressCountry": "IN"},
+              "alumniOf": {"@type": "CollegeOrUniversity", "name": "Adarsh Teacher Training College, Deoli"},
+              "knowsAbout": ["Social media marketing", "Graphic design", "Video editing", "Motion graphics", "Branding", "UI/UX design", "Website design"],
+              "knowsLanguage": ["hi", "en"],
+              "sameAs": ["https://www.instagram.com/govind_singh_bairwa/", IG]}
+    schema = [ORG, person, crumbs_ld(crumbs), faq_ld(faqs),
+              {"@type": "ProfilePage", "@id": SITE + path, "url": SITE + path, "name": title, "description": desc,
+               "mainEntity": {"@id": SITE + "/#govind"}, "dateModified": TODAY, "inLanguage": "en-IN"}]
+
+    skills = ["Social Media Marketing", "Graphic Design", "Video Editing", "Motion Graphics", "Branding", "UI/UX Design",
+              "Website Design", "AI Ad Films", "Scriptwriting", "WhatsApp Automation", "Hindi &amp; English copy"]
+    skills_html = '<ul class="skills reveal" aria-label="Skills">' + "".join(f"<li>{x}</li>" for x in skills) + "</ul>"
+
+    body = f"""<section class="page-hero no-orb" id="top" aria-labelledby="page-title">
+    <div class="wrap about-hero">
+      <div>
+        {crumbs_html(crumbs)}
+        <p class="kicker"><em>(G)</em> The founder</p>
+        <h1 class="page-title" id="page-title">Hi, I'm <em>Govind.</em></h1>
+        <p class="page-hindi" lang="hi">नमस्ते, मैं गोविंद — देवली से, ग्राफ़ले का फ़ाउंडर।</p>
+        <p class="page-lead">Social media marketer, graphic designer, video editor, branding and UI/UX designer. I started Graphlay in Deoli in June 2024 to give local businesses the kind of content big brands get.</p>
+        <div class="page-cta">
+          <a class="btn btn-primary" href="{esc(wa('Hi Govind, I saw your website and want to discuss a project.'))}" target="_blank" rel="noopener noreferrer">Work with me <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/work/">See my work</a>
+        </div>
+      </div>
+      <figure class="about-photo reveal">{pic('govind-poster', 1200, 1200, 'Govind Singh Bairwa, founder of Graphlay, sitting in a leather chair with arms crossed, his name in large letters behind him', eager=True)}</figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-t">
+    <div class="wrap split">
+      <div>
+        <header class="sec-head reveal"><p class="kicker"><em>(01)</em> My story</p><h2 id="story-t">From Deoli, for <em>real</em> businesses.</h2></header>
+        <div class="prose reveal">
+          <p>I studied science and education — a <strong>B.Sc. B.Ed. (PCM)</strong> from Adarsh Teacher Training College, Deoli. Somewhere along the way, design and video took over.</p>
+          <p>For the last <strong>three years</strong> I have worked as a social media marketer, graphic designer, video editor, branding designer and UI/UX designer — more than <strong>200 projects</strong> for <strong>100+ happy clients</strong>.</p>
+          <p>In <strong>June 2024</strong> I started Graphlay. The idea was simple: the hospital, café, salon or shop down the road deserves the same quality of content as a big-city brand. I write the scripts, design the posts, cut the reels and build the websites myself, so nothing gets lost between people.</p>
+          <p>Today I work with hospitals and doctors, bridal studios, cafés, gyms and retailers across Deoli, Tonk and the rest of Rajasthan.</p>
+        </div>
+      </div>
+      <figure class="about-side reveal">{pic('govind-desk', 1000, 1078, 'Govind Singh at his desk in a black polo shirt, thinking, with a monitor and plant behind him')}</figure>
+    </div>
+  </section>
+
+  <section class="section sec-tint" aria-labelledby="skills-t">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker"><em>(02)</em> What I do</p><h2 id="skills-t">One person. <em>Every</em> step.</h2></header>
+      {skills_html}
+      <dl class="facts about-facts reveal">
+        <div><dt>Based in</dt><dd>Deoli, Tonk · Rajasthan</dd></div>
+        <div><dt>Founded Graphlay</dt><dd>June 2024</dd></div>
+        <div><dt>Experience</dt><dd>3 years · 200+ projects · 100+ clients</dd></div>
+        <div><dt>Education</dt><dd>B.Sc. B.Ed. (PCM)</dd></div>
+        <div><dt>Languages</dt><dd>Hindi · English · Hinglish</dd></div>
+        <div><dt>Open to</dt><dd>Freelance projects, collaborations &amp; remote creative roles</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gal-t">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="kicker"><em>(03)</em> Say hi</p><h2 id="gal-t">Find me <em>online.</em></h2></header>
+      <div class="about-gallery">
+        <figure class="reveal">{pic('govind-white', 1000, 1000, 'Govind Singh smiling with arms crossed in a leather office chair')}</figure>
+        <figure class="reveal">{pic('govind-chair', 1000, 1328, 'Govind Singh seated in an office chair with hands clasped, looking at the camera')}</figure>
+        <div class="ig-cards">
+          <a class="ig-card reveal" href="{IG}" target="_blank" rel="noopener noreferrer">{IG_SVG}<span><strong>@graphlay</strong><small>Studio work, reels &amp; client projects</small></span><span aria-hidden="true">↗</span></a>
+          <a class="ig-card reveal" href="https://www.instagram.com/govind_singh_bairwa/" target="_blank" rel="noopener noreferrer">{IG_SVG}<span><strong>@govind_singh_bairwa</strong><small>AI tools, life tips &amp; the earning mindset</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {faq_html(faqs)}
+
+  {links_block()}
+
+  {contact_band("Let's build something<br><em>worth</em> sharing.", "चलो, कुछ बड़ा बनाते हैं।", "Hi Govind, I saw your website and want to discuss a project.")}"""
+    write(path, head(path, title, desc, schema).replace('content="website"', 'content="profile"').replace(SITE + "/assets/og.png", SITE + "/assets/govind-poster.jpg").replace('content="630"', 'content="1200"')
+          + nav("founder") + '\n<main id="main">\n  ' + body + "\n</main>\n\n" + footer())
+
+
 def build_sitemap():
-    urls = [("/", "1.0"), ("/work/", "0.8"), ("/services/", "0.9"), ("/areas/", "0.9")]
+    urls = [("/", "1.0"), ("/about/", "0.7"), ("/work/", "0.8"), ("/services/", "0.9"), ("/areas/", "0.9")]
     urls += [(f"/services/{k}/", "0.8") for k in ORDER_SERVICES]
     urls += [(f"/areas/{k}/", "0.8") for k in ORDER_CITIES]
     body = "\n".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for u, p in urls)
@@ -528,6 +634,7 @@ if __name__ == "__main__":
     build_services_hub()
     build_areas_hub()
     build_work()
+    build_about()
     build_home()
     build_sitemap()
-    print("built", len(ORDER_CITIES) + len(ORDER_SERVICES) + 3, "pages")
+    print("built", len(ORDER_CITIES) + len(ORDER_SERVICES) + 4, "pages")
