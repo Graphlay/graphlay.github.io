@@ -455,6 +455,8 @@ def build_home():
 
     def fill(tag, content):
         nonlocal s
+        if f"<!-- {tag}:START -->" not in s:
+            return  # homepage portfolio (built by _build/portfolio.py) has no such block
         a = s.index(f"<!-- {tag}:START -->") + len(f"<!-- {tag}:START -->")
         b = s.index(f"<!-- {tag}:END -->")
         s = s[:a] + content + s[b:]

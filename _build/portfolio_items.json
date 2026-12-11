@@ -1,0 +1,770 @@
+[
+{
+"cat": "client",
+"slug": "kamal-1",
+"title": "Kamal Brand",
+"sub": "Groundnut oil \u00b7 Ad poster",
+"w": 720,
+"h": 900,
+"big": [
+1080,
+1350
+]
+},
+{
+"cat": "client",
+"slug": "kamal-2",
+"title": "Kamal Brand",
+"sub": "Groundnut oil \u00b7 Ad poster",
+"w": 720,
+"h": 900,
+"big": [
+1080,
+1350
+]
+},
+{
+"cat": "client",
+"slug": "kamal-3",
+"title": "Kamal Brand",
+"sub": "Groundnut oil \u00b7 Ad poster",
+"w": 720,
+"h": 900,
+"big": [
+1080,
+1350
+]
+},
+{
+"cat": "client",
+"slug": "kamal-4",
+"title": "Kamal Brand",
+"sub": "Groundnut oil \u00b7 Ad poster",
+"w": 720,
+"h": 900,
+"big": [
+1080,
+1350
+]
+},
+{
+"cat": "client",
+"slug": "kamal-5",
+"title": "Kamal Brand",
+"sub": "Groundnut oil \u00b7 Ad poster",
+"w": 720,
+"h": 900,
+"big": [
+1080,
+1350
+]
+},
+{
+"cat": "client",
+"slug": "shivay-carousel",
+"title": "Shivay Dental Hospital",
+"sub": "Seamless carousel",
+"w": 720,
+"h": 900,
+"big": [
+1280,
+1600
+]
+},
+{
+"cat": "client",
+"slug": "makeup-classes",
+"title": "Makeup Classes",
+"sub": "Poster",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "brand",
+"slug": "vitalis-case",
+"title": "Vitalis Hospital",
+"sub": "Healthcare brand system",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "brand",
+"slug": "vitalis-2",
+"title": "Vitalis Hospital",
+"sub": "Signage, stationery, web",
+"w": 720,
+"h": 658,
+"big": [
+1312,
+1199
+]
+},
+{
+"cat": "brand",
+"slug": "brew-theory",
+"title": "Brew Theory",
+"sub": "Cafe brand identity",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "brand",
+"slug": "noire",
+"title": "Noir\u00e9",
+"sub": "Fragrance identity",
+"w": 720,
+"h": 720,
+"big": [
+1254,
+1254
+]
+},
+{
+"cat": "brand",
+"slug": "aurelle",
+"title": "Aurelle",
+"sub": "Skincare identity",
+"w": 720,
+"h": 772,
+"big": [
+1211,
+1299
+]
+},
+{
+"cat": "brand",
+"slug": "verdant",
+"title": "Verdant",
+"sub": "Logo system",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "brand",
+"slug": "kineta",
+"title": "Kineta",
+"sub": "Logo system",
+"w": 720,
+"h": 804,
+"big": [
+864,
+965
+]
+},
+{
+"cat": "brand",
+"slug": "nexus",
+"title": "Nexus Labs",
+"sub": "Logo system",
+"w": 720,
+"h": 782,
+"big": [
+864,
+938
+]
+},
+{
+"cat": "brand",
+"slug": "aerogrid",
+"title": "Aerogrid",
+"sub": "Logo system",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "brand",
+"slug": "solstice",
+"title": "Solstice",
+"sub": "Logo system",
+"w": 720,
+"h": 802,
+"big": [
+864,
+962
+]
+},
+{
+"cat": "brand",
+"slug": "atelier",
+"title": "Atelier Mono",
+"sub": "Logo system",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "brand",
+"slug": "framework",
+"title": "Framework",
+"sub": "Stationery",
+"w": 506,
+"h": 900,
+"big": [
+756,
+1344
+]
+},
+{
+"cat": "campaign",
+"slug": "offgrid",
+"title": "Offgrid",
+"sub": "Streetwear campaign",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "campaign",
+"slug": "pulse",
+"title": "Pulse",
+"sub": "Social media campaign",
+"w": 720,
+"h": 720,
+"big": [
+1254,
+1254
+]
+},
+{
+"cat": "campaign",
+"slug": "dn-poster",
+"title": "Design / Next",
+"sub": "Exhibition poster",
+"w": 720,
+"h": 803,
+"big": [
+864,
+964
+]
+},
+{
+"cat": "campaign",
+"slug": "dn-social",
+"title": "Design / Next",
+"sub": "Social system",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "campaign",
+"slug": "dn-stage",
+"title": "Design / Next",
+"sub": "Stage backdrop",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "campaign",
+"slug": "dn-signage",
+"title": "Design / Next",
+"sub": "Signage",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "campaign",
+"slug": "culture-grid",
+"title": "Culture Grid",
+"sub": "Magazine design",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "campaign",
+"slug": "datawise",
+"title": "Datawise",
+"sub": "Report cover",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "campaign",
+"slug": "datawise-info",
+"title": "Datawise",
+"sub": "Infographic",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "ui",
+"slug": "nova",
+"title": "Nova Finance",
+"sub": "App + web UI",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "ui",
+"slug": "s1-mobile",
+"title": "System / One",
+"sub": "Mobile dashboard",
+"w": 506,
+"h": 900,
+"big": [
+756,
+1344
+]
+},
+{
+"cat": "ui",
+"slug": "s1-kit",
+"title": "System / One",
+"sub": "UI kit",
+"w": 506,
+"h": 900,
+"big": [
+756,
+1344
+]
+},
+{
+"cat": "ui",
+"slug": "iconforge",
+"title": "Iconforge",
+"sub": "Icon library app",
+"w": 675,
+"h": 900,
+"big": [
+1200,
+1600
+]
+},
+{
+"cat": "ui",
+"slug": "cart-theory",
+"title": "Cart Theory",
+"sub": "E-commerce hero",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "apparel",
+"slug": "os-hoodie",
+"title": "Offscript",
+"sub": "Hoodie graphic",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "apparel",
+"slug": "os-tote",
+"title": "Offscript",
+"sub": "Tote & cap",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "apparel",
+"slug": "os-tee",
+"title": "Offscript",
+"sub": "Tee graphic",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "apparel",
+"slug": "os-pack",
+"title": "Offscript",
+"sub": "Packaging",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "td-space",
+"title": "Type Dimension",
+"sub": "3D typography",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "td-depth",
+"title": "Type Dimension",
+"sub": "3D typography",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "td-form",
+"title": "Type Dimension",
+"sub": "3D typography",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "fo-stack",
+"title": "Form Objects",
+"sub": "3D still life",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "fo-knot",
+"title": "Form Objects",
+"sub": "3D still life",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "fo-arches",
+"title": "Form Objects",
+"sub": "3D still life",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "vv-arch",
+"title": "Vectorverse",
+"sub": "Illustration",
+"w": 720,
+"h": 785,
+"big": [
+1400,
+1527
+]
+},
+{
+"cat": "art",
+"slug": "vv-neural",
+"title": "Vectorverse",
+"sub": "Illustration",
+"w": 675,
+"h": 900,
+"big": [
+1200,
+1600
+]
+},
+{
+"cat": "art",
+"slug": "vv-coai",
+"title": "Vectorverse",
+"sub": "Illustration",
+"w": 675,
+"h": 900,
+"big": [
+1200,
+1600
+]
+},
+{
+"cat": "art",
+"slug": "he-tech",
+"title": "The Human Edit",
+"sub": "Editorial cover",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "he-identity",
+"title": "The Human Edit",
+"sub": "Editorial cover",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "he-work",
+"title": "The Human Edit",
+"sub": "Editorial cover",
+"w": 720,
+"h": 802,
+"big": [
+864,
+962
+]
+},
+{
+"cat": "art",
+"slug": "form01",
+"title": "FORM / 01",
+"sub": "Swiss typography",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "art",
+"slug": "byte",
+"title": "Byte",
+"sub": "Mascot turnaround",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "byte-usage",
+"title": "Byte",
+"sub": "Mascot in use",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "print",
+"slug": "printcraft",
+"title": "Printcraft",
+"sub": "Print collateral",
+"w": 506,
+"h": 900,
+"big": [
+756,
+1344
+]
+},
+{
+"cat": "print",
+"slug": "pc-poster",
+"title": "Printcraft",
+"sub": "Prepress sheet",
+"w": 506,
+"h": 900,
+"big": [
+756,
+1344
+]
+},
+{
+"cat": "campaign",
+"slug": "dn-tickets",
+"title": "Design / Next",
+"sub": "Tickets & lanyards",
+"w": 720,
+"h": 796,
+"big": [
+864,
+955
+]
+},
+{
+"cat": "campaign",
+"slug": "dn-brochure",
+"title": "Design / Next",
+"sub": "Event brochure",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "brand",
+"slug": "vitalis-1",
+"title": "Vitalis Hospital",
+"sub": "Identity & touchpoints",
+"w": 720,
+"h": 480,
+"big": [
+1400,
+933
+]
+},
+{
+"cat": "art",
+"slug": "td-type",
+"title": "Type Dimension",
+"sub": "3D typography",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "td-dimension",
+"title": "Type Dimension",
+"sub": "3D typography",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "apparel",
+"slug": "os-tee-black",
+"title": "Offscript",
+"sub": "Tee graphic",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "fo-studio",
+"title": "Form Objects",
+"sub": "3D still life",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "vv-modular",
+"title": "Vectorverse",
+"sub": "Illustration",
+"w": 720,
+"h": 776,
+"big": [
+1400,
+1509
+]
+},
+{
+"cat": "art",
+"slug": "he-creativity",
+"title": "The Human Edit",
+"sub": "Editorial cover",
+"w": 675,
+"h": 900,
+"big": [
+864,
+1152
+]
+},
+{
+"cat": "art",
+"slug": "he-relations",
+"title": "The Human Edit",
+"sub": "Editorial cover",
+"w": 720,
+"h": 805,
+"big": [
+864,
+966
+]
+}
+]
