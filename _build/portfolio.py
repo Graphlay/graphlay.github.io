@@ -4,6 +4,7 @@ Images live in assets/g/ (<slug>.webp full, <slug>-t.webp thumbnail); reels in a
 """
 import json, os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 ITEMS = {i["slug"]: i for i in json.load(open(os.path.join(ROOT, "_build", "portfolio_items.json")))}
 WA = "https://wa.me/916378884929"
@@ -126,12 +127,12 @@ def meta(slug):
 
 def thumb(slug):
     p = os.path.join(ROOT, "assets", "g", slug + "-t.webp")
-    return f"assets/g/{slug}-t.webp" if os.path.exists(p) else f"assets/g/{slug}.webp"
+    return f"/assets/g/{slug}-t.webp" if os.path.exists(p) else f"/assets/g/{slug}.webp"
 
 def fig(slug, cap, sub="", cls="", group="", eager=False):
     _, _, w, h = meta(slug)
     lazy = "eager" if eager else "lazy"
-    return (f'<figure class="shot {cls}"><button class="zoom" type="button" data-full="assets/g/{slug}.webp" data-cap="{E(cap)}{(" · " + E(sub)) if sub else ""}" data-group="{group}" aria-label="Open {E(cap)} full size">'
+    return (f'<figure class="shot {cls}"><button class="zoom" type="button" data-full="/assets/g/{slug}.webp" data-cap="{E(cap)}{(" · " + E(sub)) if sub else ""}" data-group="{group}" aria-label="Open {E(cap)} full size">'
             f'<img src="{thumb(slug)}" width="{w}" height="{h}" alt="{E(cap)}{(" — " + E(sub)) if sub else ""}" loading="{lazy}" decoding="async"></button></figure>')
 
 def case_html(c):
@@ -140,7 +141,7 @@ def case_html(c):
     imgs = "".join(fig(s, c["title"], meta(s)[1], group=c["slug"]) for s in c["imgs"])
     dl = "".join(f"<li>{E(d)}</li>" for d in c["deliver"])
     return css_sw, f'''
-<article class="case reveal" id="{c["slug"]}">
+<article class="case" id="{c["slug"]}">
   <header class="case-head">
     <span class="case-no">{c["no"]}</span>
     <div><h3>{E(c["title"])}</h3><p class="case-cat">{E(c["cat"])}</p></div>
@@ -166,7 +167,7 @@ def build():
     css_extra, cases = [], []
     for c in CASES:
         a, b = case_html(c); css_extra.append(a); cases.append(b)
-    reels = "".join(f'''<figure class="reel reveal"><div class="phone"><video src="assets/reels/{s}.mp4" poster="assets/reels/{s}.jpg" preload="none" playsinline loop muted></video><button class="play" type="button" aria-label="Play {E(t)} reel"><span></span></button></div><figcaption><b>{E(t)}</b><span>{E(d)}</span><i class="tag-{k.lower().replace(" ", "-")}">{E(k)}</i></figcaption></figure>''' for s, t, d, k in REELS)
+    reels = "".join(f'''<figure class="reel"><div class="phone"><video src="/assets/reels/{s}.mp4" poster="/assets/reels/{s}.jpg" preload="none" playsinline loop muted></video><button class="play" type="button" aria-label="Play {E(t)} reel"><span></span></button></div><figcaption><b>{E(t)}</b><span>{E(d)}</span><i class="tag-{k.lower().replace(" ", "-")}">{E(k)}</i></figcaption></figure>''' for s, t, d, k in REELS)
     stills = "".join(fig(s, t, d, group="client") for s, t, d in CLIENT_STILLS)
     chips = '<button class="chip on" data-f="all" type="button">All</button>' + "".join(f'<button class="chip" data-f="{E(g.lower())}" type="button">{E(g)}</button>' for g, _ in ARCHIVE)
     arch = "".join(f'<div class="m-item" data-cat="{E(g.lower())}">{fig(s, meta(s)[0], meta(s)[1], group="archive")}<p><b>{E(meta(s)[0])}</b> {E(meta(s)[1])}</p></div>' for g, ss in ARCHIVE for s in ss)
@@ -174,6 +175,21 @@ def build():
 
     page = TEMPLATE.replace("{{CASES}}", "".join(cases)).replace("{{REELS}}", reels).replace("{{STILLS}}", stills) \
         .replace("{{CHIPS}}", chips).replace("{{ARCHIVE}}", arch).replace("{{NARCH}}", str(n_arch)).replace("{{NCASE}}", str(len(CASES)))
+    import chrome as C
+    faqs = [("What does Graphlay do?", "Graphlay is a digital marketing and creative agency in Deoli, Rajasthan. We make social media content, Instagram reels and ad films, motion graphics, logos and brand identities, and websites for businesses."),
+            ("Do you work with doctors and hospitals?", "Yes. Healthcare is our main area: doctor personal branding, awareness reels, hospital launch content and appointment websites."),
+            ("Do you make content in Hindi?", "Yes. Scripts, captions and voice-overs in Hindi, Hinglish or English."),
+            ("Is Govind available for a full-time or remote job?", "Yes, for graphic design, video editing and social media design roles. Message on WhatsApp or email graphlay@gmail.com.")]
+    ld = [{"@type": "Person", "@id": C.SITE + "/#govind", "name": "Govind Singh Bairwa", "jobTitle": "Graphic Designer & Video Editor",
+           "worksFor": {"@id": C.SITE + "/#business"}, "url": C.SITE + "/", "image": C.SITE + "/assets/govind-navy.webp",
+           "address": {"@type": "PostalAddress", "addressLocality": "Deoli", "addressRegion": "Rajasthan", "addressCountry": "IN"},
+           "alumniOf": "Adarsh Teacher Training College, Deoli", "sameAs": ["https://www.instagram.com/graphlay/"]},
+          {"@type": "WebSite", "name": "Graphlay", "url": C.SITE + "/"}, C.faq_ld(faqs)]
+    headh = C.head("/", "Graphlay | Digital Marketing Agency, Graphic Designer & Video Editor in Deoli, Tonk & Kota",
+                   "Govind Singh Bairwa (Graphlay) is a graphic designer, video editor and digital marketing agency in Deoli, Rajasthan. Social media marketing, Instagram reels, branding, logo design and websites for businesses in Deoli, Tonk, Kota, Jaipur, Bundi and across India.",
+                   "digital marketing agency in Deoli, social media marketing agency Tonk, graphic designer Deoli, video editor Kota, reels editor Jaipur, branding agency Rajasthan, logo design Bundi, website designer Bhilwara, creative agency Ajmer, doctor marketing agency, Instagram marketing, Graphlay, Govind Singh Bairwa",
+                   ld, extra_css='<link rel="stylesheet" href="/assets/portfolio-sw.css?v=' + C.VER + '">\n')
+    page = page.replace("{{HEAD}}", headh).replace("{{NAV}}", C.nav(home=True)).replace("{{FOOTER}}", C.footer())
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
     open(os.path.join(ROOT, "assets", "portfolio-sw.css"), "w").write("".join(css_extra))
     print("index.html written:", len(CASES), "case studies,", len(REELS), "reels,", n_arch, "archive pieces")
