@@ -87,6 +87,14 @@ CASES = [
       why="Closes the selected work with pure craft and experimentation."),
 ]
 
+# ---------- Concept lab: the 4 strongest AI-assisted concepts, shown small and labelled ----------
+LAB = [
+ ("vitalis", "vitalis-case", "Vitalis Hospital", "Healthcare brand system", "Logo, signage, stationery and social posts for a multi-speciality hospital."),
+ ("pulse", "pulse", "Pulse", "Social media campaign", "One message carried across feed posts, carousels, stories and ads for a month."),
+ ("brew-theory", "brew-theory", "Brew Theory", "Café identity & packaging", "Logo, cups, coffee bags, menu and storefront for a specialty café."),
+ ("design-next", "dn-poster", "Design / Next", "Exhibition identity", "A modular grid system for posters, tickets, signage and a stage."),
+]
+
 # ---------- Client & spec work (anonymised) ----------
 REELS = [
  ("shivay-dental-hospital", "Dental hospital", "Ad reel · before/after hook", "Client"),
@@ -101,10 +109,10 @@ REELS = [
  ("atoz-reel", "Graphlay", "Instagram A–Z explainer", "Own brand"),
 ]
 CLIENT_STILLS = [
- ("kamal-1", "Edible-oil brand", "Spec ad poster"), ("kamal-3", "Edible-oil brand", "Spec ad poster"),
- ("kamal-5", "Edible-oil brand", "Spec ad poster"), ("shivay-carousel", "Dental hospital", "Seamless carousel"),
- ("makeup-classes", "Makeup academy", "Admission poster"), ("kaam-bolta-hai", "Graphlay", "Own-brand poster"),
- ("graphlay-carousel-1", "Graphlay", "Seamless carousel"), ("graphlay-carousel-3", "Graphlay", "Seamless carousel"),
+ ("shivay-carousel", "Dental hospital", "Seamless carousel"), ("graphlay-carousel-1", "Graphlay", "Seamless carousel"),
+ ("graphlay-carousel-3", "Graphlay", "Seamless carousel"), ("makeup-classes", "Makeup academy", "Admission poster"),
+ ("kaam-bolta-hai", "Graphlay", "Own-brand poster"), ("kamal-1", "Edible-oil brand", "Spec ad poster"),
+ ("kamal-3", "Edible-oil brand", "Spec ad poster"), ("kamal-5", "Edible-oil brand", "Spec ad poster"),
 ]
 
 # ---------- B-tier archive ----------
@@ -166,15 +174,16 @@ def case_html(c):
 def build():
     css_extra, cases = [], []
     for c in CASES:
-        a, b = case_html(c); css_extra.append(a); cases.append(b)
+        a, b = case_html(c); css_extra.append(a); cases.append(b)  # kept for reference; not on the page
     reels = "".join(f'''<figure class="reel"><div class="phone"><video src="/assets/reels/{s}.mp4" poster="/assets/reels/{s}.jpg" preload="none" playsinline loop muted></video><button class="play" type="button" aria-label="Play {E(t)} reel"><span></span></button></div><figcaption><b>{E(t)}</b><span>{E(d)}</span><i class="tag-{k.lower().replace(" ", "-")}">{E(k)}</i></figcaption></figure>''' for s, t, d, k in REELS)
     stills = "".join(fig(s, t, d, group="client") for s, t, d in CLIENT_STILLS)
+    lab = "".join(f'<article class="lab-card">{fig(h, t, c, group="lab")}<div class="lab-t"><span class="badge">AI concept</span><h3>{E(t)}</h3><p class="case-cat">{E(c)}</p><p>{E(d)}</p></div></article>' for _, h, t, c, d in LAB)
     chips = '<button class="chip on" data-f="all" type="button">All</button>' + "".join(f'<button class="chip" data-f="{E(g.lower())}" type="button">{E(g)}</button>' for g, _ in ARCHIVE)
     arch = "".join(f'<div class="m-item" data-cat="{E(g.lower())}">{fig(s, meta(s)[0], meta(s)[1], group="archive")}<p><b>{E(meta(s)[0])}</b> {E(meta(s)[1])}</p></div>' for g, ss in ARCHIVE for s in ss)
     n_arch = sum(len(ss) for _, ss in ARCHIVE)
 
     page = TEMPLATE.replace("{{CASES}}", "".join(cases)).replace("{{REELS}}", reels).replace("{{STILLS}}", stills) \
-        .replace("{{CHIPS}}", chips).replace("{{ARCHIVE}}", arch).replace("{{NARCH}}", str(n_arch)).replace("{{NCASE}}", str(len(CASES)))
+        .replace("{{LAB}}", lab).replace("{{CHIPS}}", chips).replace("{{ARCHIVE}}", arch).replace("{{NARCH}}", str(n_arch)).replace("{{NCASE}}", str(len(CASES)))
     import chrome as C
     faqs = [("What does Graphlay do?", "Graphlay is a digital marketing and creative agency in Deoli, Rajasthan. We make social media content, Instagram reels and ad films, motion graphics, logos and brand identities, and websites for businesses."),
             ("Do you work with doctors and hospitals?", "Yes. Healthcare is our main area: doctor personal branding, awareness reels, hospital launch content and appointment websites."),
@@ -192,7 +201,7 @@ def build():
     page = page.replace("{{HEAD}}", headh).replace("{{NAV}}", C.nav(home=True)).replace("{{FOOTER}}", C.footer())
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
     open(os.path.join(ROOT, "assets", "portfolio-sw.css"), "w").write("".join(css_extra))
-    print("index.html written:", len(CASES), "case studies,", len(REELS), "reels,", n_arch, "archive pieces")
+    print("index.html written:", len(LAB), "lab concepts,", len(REELS), "reels,", len(CLIENT_STILLS), "stills")
 
 TEMPLATE = open(os.path.join(ROOT, "_build", "portfolio_template.html"), encoding="utf-8").read()
 if __name__ == "__main__":

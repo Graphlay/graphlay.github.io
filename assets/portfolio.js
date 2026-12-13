@@ -111,7 +111,7 @@
 
   /* ================= THE BUILDER: cursors draw frames, then content appears ================= */
   var LIST = '.hero .big,.hero .me,.hello,.name,.role,.hero .intro,.btns,.side,.trust,' +
-    '.kicker,.head h2,.head p,.stats,.honest,.case-head,.case-hero,.case-info,.case-more .shot,' +
+    '.kicker,.head h2,.head p,.stats,.honest,.case-head,.case-hero,.case-info,.case-more .shot,.lab-card,.sub-h,' +
     '.reel,.stills .shot,.svc>a,.steps li,.track h2,.track .count,.track .mut,.chips,.m-item,.tabs,#p1,' +
     '.about h2,.about p,.facts,.tools-h,.tools,.sticky,.about-photo,.areas a,.faq details,' +
     '.contact h2,.links a,#quote,.contact-photo,' +
@@ -122,7 +122,7 @@
   function showAll() { targets.forEach(function (el) { el.classList.add('b-in'); }); }
   if (reduce || !('IntersectionObserver' in window)) { showAll(); D.classList.remove('intro'); return afterBuild(); }
 
-  var NAMES = [['Govind', '#2A2685'], ['Client', '#E0457B'], ['Designer', '#7C3AED'], ['Veo', '#0EA5E9'], ['ElevenLabs', '#16A34A'],
+  var NAMES = [['Govind', '#2A2685'], ['Client', '#E0457B'], ['Designer', '#7C3AED'], ['Editor', '#0EA5E9'], ['Layout', '#16A34A'],
     ['Canva', '#06B6D4'], ['Copy', '#F59E0B'], ['Motion', '#EF4444'], ['SEO', '#0F766E'], ['Reels', '#DB2777'], ['Brand', '#4F46E5'], ['Review', '#65A30D']];
   var NC = small ? 6 : 12;
   var layer = document.createElement('div'); layer.className = 'cur-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);

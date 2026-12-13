@@ -66,7 +66,7 @@ def hero(cr, kicker, h1, lead, chips, visual, msg, second=("See selected work", 
 def media_stack(imgs=(), reels=()):
     items = []
     for s in reels: items.append(f'<figure><video src="/assets/reels/{s}.mp4" poster="/assets/reels/{s}.jpg" muted loop playsinline autoplay preload="none" aria-label="{E(REEL_META.get(s, (s,))[0])} reel"></video></figure>')
-    for s in imgs: items.append(f'<figure><img src="{portfolio.thumb(s)}" alt="{E(portfolio.meta(s)[0])} — {E(portfolio.meta(s)[1])}" loading="eager"></figure>')
+    for s in imgs: items.append(f'<figure{' class="concept"' if is_concept(s) else ''}><img src="{portfolio.thumb(s)}" alt="{E(portfolio.meta(s)[0])} — {E(portfolio.meta(s)[1])}" loading="eager"></figure>')
     return '<div class="stack">' + "".join(items[:3]) + '</div>'
 
 def section(kicker, title, inner, sub="", tint=False, sid=""):
@@ -100,8 +100,10 @@ def reels_grid(slugs):
         out.append(f'<figure class="reel"><div class="phone"><video src="/assets/reels/{s}.mp4" poster="/assets/reels/{s}.jpg" preload="none" playsinline loop muted></video><button class="play" type="button" aria-label="Play {E(t)} reel"><span></span></button></div><figcaption><b>{E(t)}</b><span>{E(d)}</span><i class="tag-{k.lower().replace(" ", "-")}">{E(k)}</i></figcaption></figure>')
     return '<div class="sec-reels">' + "".join(out) + '</div>'
 
+CONCEPT_PRE = ("dn-", "vitalis", "offgrid", "pulse", "brew-theory", "noire", "culture-grid", "nova", "td-", "s1-", "cart-theory")
+def is_concept(s): return s.startswith(CONCEPT_PRE)
 def shots(slugs, group):
-    return '<div class="stills">' + "".join(portfolio.fig(s, portfolio.meta(s)[0], portfolio.meta(s)[1], group=group) for s in slugs) + '</div>'
+    return '<div class="stills">' + "".join(portfolio.fig(s, portfolio.meta(s)[0], portfolio.meta(s)[1] + (" · AI concept" if is_concept(s) else ""), cls="concept" if is_concept(s) else "", group=group) for s in slugs) + '</div>'
 
 def steps(items):
     return '<ol class="steps">' + "".join(f'<li><b>{i+1:02d}</b><div><h5>{E(strip(a))}</h5><p>{b}</p></div><span>Step {i+1}</span></li>' for i, (a, b) in enumerate(items)) + '</ol>'
@@ -174,15 +176,15 @@ def build_city(k):
 # ---------------- hubs ----------------
 def build_services_hub():
     path = "/services/"; cr = [("Home", "/"), ("Services", path)]
-    vis = media_stack(["vitalis-case", "pulse"], ["shivay-dental-hospital"])
+    vis = media_stack(["shivay-carousel", "kamal-1"], ["shivay-dental-hospital"])
     body = hero(cr, "Services", "Digital marketing &amp; creative <em>services.</em>", "Social media marketing, Instagram reels and video editing, logo design and branding, websites, doctor marketing and wedding e-invites. One studio in Deoli, Rajasthan, working with businesses across India.",
                 ["6 services", "One point of contact", "Hindi, Hinglish & English", "Full-quality files"], vis, "Hi Govind, I want to discuss a project.")
-    imgs = {"social-media-marketing": "pulse", "reels-video-editing": "/assets/reels/shivay-dental-hospital.jpg", "branding-logo-design": "brew-theory",
-            "website-design": "nova", "doctor-hospital-marketing": "vitalis-case", "wedding-e-invitations": "/assets/reels/wedding-e-invite.jpg"}
+    imgs = {"social-media-marketing": "graphlay-carousel-1", "reels-video-editing": "/assets/reels/shivay-dental-hospital.jpg", "branding-logo-design": "brew-theory",
+            "website-design": "nova", "doctor-hospital-marketing": "shivay-carousel", "wedding-e-invitations": "/assets/reels/wedding-e-invite.jpg"}
     cs = []
     for k in P.ORDER_SERVICES:
         d = P.SERVICES[k]; im = imgs[k]; src = im if im.startswith("/") else portfolio.thumb(im)
-        cs.append(f'<a class="card img" href="/services/{k}/"><div class="cimg"><img src="{src}" alt="{E(d["short"])} by Graphlay" loading="lazy"></div><div class="cb"><span class="no">{d["code"]}</span><h3>{E(d["short"])}</h3><p>{d["teaser"]}</p></div></a>')
+        cs.append(f'<a class="card img" href="/services/{k}/"><div class="cimg{' concept' if not im.startswith('/') and is_concept(im) else ''}"><img src="{src}" alt="{E(d["short"])} by Graphlay" loading="lazy"></div><div class="cb"><span class="no">{d["code"]}</span><h3>{E(d["short"])}</h3><p>{d["teaser"]}</p></div></a>')
     body += section("(01) Services", "Pick one. Or <span class=\"acc\">all six.</span>", f'<div class="cards">{"".join(cs)}</div>')
     body += section("(02) Process", "How every project <span class=\"acc\">runs.</span>", steps([("Brief", "What you sell, to whom, and what people should do after seeing it."), ("Plan", "Content plan, scripts or design direction, approved by you."), ("Create", "Design, shoot or generate, record voice, edit."), ("Deliver", "Every size you need, plus captions ready to post.")]), tint=True)
     body += section("(03) Cities", "Where we <span class=\"acc\">work.</span>", rel([(f"Digital marketing agency in {P.CITIES[c]['name']}", f"/areas/{c}/") for c in P.ORDER_CITIES]))
@@ -205,13 +207,13 @@ def build_areas_hub():
 
 def build_work():
     path = "/work/"; cr = [("Home", "/"), ("Work", path)]
-    vis = media_stack(["dn-poster", "offgrid"], ["hospital-opening"])
-    body = hero(cr, "Work", "All <em>projects.</em>", "Client reels and campaigns for hospitals, doctors, cafés, salons, shops, schools and agencies, plus self-initiated identity and design concepts.",
-                ["200+ projects", "100+ clients", "Since 2024"], vis, "Hi Govind, I saw your work.", ("See case studies", "/#work"))
+    vis = media_stack(["shivay-carousel", "graphlay-carousel-1"], ["hospital-opening"])
+    body = hero(cr, "Work", "All <em>projects.</em>", "Client reels, ads and posts for hospitals, doctors, cafés, salons, shops, schools and agencies.",
+                ["200+ projects", "100+ clients", "Since 2024"], vis, "Hi Govind, I saw your work.", ("See client work", "/#work"))
     body += section("(01) Reels", "Client &amp; spec <span class=\"acc\">reels.</span>", reels_grid([s for s, *_ in portfolio.REELS]), "Tap a reel to play it with sound.")
     for i, g in enumerate(P.WORK_GROUPS):
         body += section(f"({i+2:02d}) {E(g['kicker'])}", g["title"].replace("<em>", '<span class="acc">').replace("</em>", "</span>"), work_cards(g["items"]), "Client names are kept private." if i == 0 else "", tint=(i % 2 == 0))
-    body += section("(09) Concepts", "Case studies &amp; <span class=\"acc\">archive.</span>", rel([("9 case studies", "/#work"), ("35-piece archive", "/#archive"), ("Free playbook", "/#learn")]))
+    body += section("(09) More", "Also <span class=\"acc\">see.</span>", rel([("Client work", "/#work"), ("AI concept lab", "/#lab"), ("Free playbook", "/#learn")]))
     body += cta("Want work <em>like this?</em>", "Send a WhatsApp with your business and goal.", "Hi Govind, I saw your work.")
     return page(path, "Portfolio & Client Work: Reels, Branding, Social Media & Websites | Graphlay",
                 "Graphlay portfolio: Instagram reels, ad films, branding, social media design and websites for hospitals, cafés, salons, shops and schools in Rajasthan.",
@@ -228,10 +230,10 @@ def build_about():
     tl = [("Education", "B.Sc. B.Ed. (PCM)", "Adarsh Teacher Training College, Deoli."), ("June 2024", "Started Graphlay", "A creative studio in Deoli for local businesses."),
           ("Today", "200+ projects, 100+ clients", "Branding, social media, AI ad reels and websites across Rajasthan.")]
     tlh = '<ol class="timeline">' + "".join(f"<li><b>{a}</b><h4>{b}</h4><p>{c}</p></li>" for a, b, c in tl) + "</ol>"
-    body += section("(01) Story", "Not just design. <span class=\"acc\">Design that sells.</span>", f'<div class="split"><div class="prose">{"".join(f"<p>{p}</p>" for p in story)}</div>{tlh}</div>')
-    tools = "".join(f"<li>{t}</li>" for t in ["Google Flow / Veo", "Google Omni", "Gemini", "ElevenLabs", "Sarvam AI", "ChatGPT", "Claude", "Canva", "CapCut", "GitHub Pages"])
+    body += section("(01) Story", "My <span class=\"acc\">story.</span>", f'<div class="split"><div class="prose">{"".join(f"<p>{p}</p>" for p in story)}</div>{tlh}</div>')
+    tools = "".join(f"<li>{t}</li>" for t in ["Canva", "CapCut", "Google Flow / Veo", "ElevenLabs", "Sarvam AI", "Gemini", "ChatGPT", "Claude", "GitHub Pages"])
     body += section("(02) Tools", "What I <span class=\"acc\">use daily.</span>", f'<ul class="tools">{tools}</ul>', tint=True)
-    body += section("(03) Explore", "See the <span class=\"acc\">work.</span>", rel([("Case studies", "/#work"), ("Client reels", "/work/"), ("Services", "/services/"), ("Areas", "/areas/")]))
+    body += section("(03) Explore", "See the <span class=\"acc\">work.</span>", rel([("Client work", "/#work"), ("All projects", "/work/"), ("Services", "/services/"), ("Areas", "/areas/")]))
     body += cta("Let's work <em>together.</em>", "Client projects, remote and full-time design roles.", "Hi Govind, I'd like to talk.")
     ld = [C.crumbs_ld(cr), {"@type": "AboutPage", "url": C.SITE + path, "mainEntity": {"@type": "Person", "name": "Govind Singh Bairwa", "jobTitle": "Graphic Designer & Video Editor", "worksFor": {"@id": C.SITE + "/#business"}}}]
     return page(path, "About Govind Singh Bairwa | Graphic Designer & Video Editor, Founder of Graphlay",

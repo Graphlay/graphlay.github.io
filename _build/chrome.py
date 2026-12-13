@@ -5,7 +5,7 @@ SITE = "https://graphlay.github.io"
 PHONE = "+91 63788 84929"
 WA = "https://wa.me/916378884929"
 EMAIL = "graphlay@gmail.com"
-VER = "20261212b"
+VER = "20261213a"
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
        "media-src 'self'; connect-src 'none'; manifest-src 'self'; frame-src 'none'; worker-src 'none'; "
@@ -120,7 +120,7 @@ def footer():
       <div><img src="/assets/g-logo.png" alt="" width="34" height="34"><p><b>Graphlay</b> · Govind Singh Bairwa<br>Deoli, Tonk, Rajasthan 304804<br><a href="tel:+916378884929">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
       <nav aria-label="Services"><b>Services</b><a href="/services/social-media-marketing/">Social media marketing</a><a href="/services/reels-video-editing/">Reels &amp; video editing</a><a href="/services/branding-logo-design/">Branding &amp; logo design</a><a href="/services/website-design/">Website design</a><a href="/services/doctor-hospital-marketing/">Doctor &amp; hospital marketing</a><a href="/services/wedding-e-invitations/">Wedding e-invitations</a></nav>
       <nav aria-label="Cities"><b>Cities</b><a href="/areas/deoli/">Deoli</a><a href="/areas/tonk/">Tonk</a><a href="/areas/kota/">Kota</a><a href="/areas/jaipur/">Jaipur</a><a href="/areas/bundi/">Bundi</a><a href="/areas/bhilwara/">Bhilwara</a><a href="/areas/ajmer/">Ajmer</a><a href="/areas/kekri/">Kekri</a></nav>
-      <nav aria-label="Studio"><b>Studio</b><a href="/#work">Selected work</a><a href="/work/">All projects</a><a href="/about/">About Govind</a><a href="/services/">All services</a><a href="/areas/">Areas we serve</a><a href="https://www.instagram.com/graphlay/" rel="noopener noreferrer" target="_blank">Instagram</a></nav>
+      <nav aria-label="Studio"><b>Studio</b><a href="/#work">Client work</a><a href="/work/">All projects</a><a href="/about/">About Govind</a><a href="/services/">All services</a><a href="/areas/">Areas we serve</a><a href="https://www.instagram.com/graphlay/" rel="noopener noreferrer" target="_blank">Instagram</a></nav>
     </div>
     <p class="copy">© <span id="yr">2026</span> Graphlay · Designed &amp; built in Deoli, Rajasthan</p>
   </div>
