@@ -110,7 +110,7 @@ REELS = [
 ]
 CLIENT_STILLS = [
  ("shivay-carousel", "Dental hospital", "Seamless carousel"), ("graphlay-carousel-1", "Graphlay", "Seamless carousel"),
- ("graphlay-carousel-3", "Graphlay", "Seamless carousel"), ("makeup-classes", "Makeup academy", "Admission poster"),
+ ("graphlay-carousel-3", "Graphlay", "Seamless carousel"), ("graphlay-carousel-2", "Graphlay", "Seamless carousel"),
  ("kaam-bolta-hai", "Graphlay", "Own-brand poster"), ("kamal-1", "Edible-oil brand", "Spec ad poster"),
  ("kamal-3", "Edible-oil brand", "Spec ad poster"), ("kamal-5", "Edible-oil brand", "Spec ad poster"),
 ]
